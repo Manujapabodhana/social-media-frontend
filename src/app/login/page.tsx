@@ -1,7 +1,11 @@
-import LoginForm from "@/components/forms/LoginForm"
-import { Share2 } from "lucide-react"
+import LoginForm from "@/components/forms/LoginForm";
+import { Share2 } from "lucide-react";
 
-export default function LoginPage() {
+export default function LoginPage({
+  searchParams,
+}: {
+  searchParams: { registered?: string };
+}) {
   return (
     <div className="min-h-screen grid lg:grid-cols-2">
       {/* Left Side: Illustration & Brand */}
@@ -19,7 +23,6 @@ export default function LoginPage() {
           </p>
         </div>
         
-        {/* Animated Orbs */}
         <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl animate-pulse" />
         <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-purple-600/10 rounded-full blur-3xl animate-pulse delay-700" />
       </div>
@@ -36,6 +39,12 @@ export default function LoginPage() {
             </p>
           </div>
 
+          {searchParams.registered === "true" && (
+            <div className="bg-green-500/10 border border-green-500/20 text-green-500 p-3 rounded-lg text-sm text-center">
+              Registration successful! Please login.
+            </div>
+          )}
+
           <div className="bg-zinc-900 border border-zinc-800 p-8 rounded-2xl shadow-xl shadow-black/50">
             <LoginForm />
           </div>
@@ -49,5 +58,5 @@ export default function LoginPage() {
         </div>
       </div>
     </div>
-  )
+  );
 }

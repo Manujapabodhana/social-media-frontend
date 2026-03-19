@@ -1,36 +1,32 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000/v1"
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000/api/v1";
 
-export const loginUser = async (data:{
-email:string
-password:string
+export const loginUser = async (data: {
+  email: string;
+  password: string;
 }) => {
+  const res = await fetch(`${API_URL}/auth/login`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
 
-const res = await fetch(`${API_URL}/auth/login`,{
-method:"POST",
-headers:{
-"Content-Type":"application/json"
-},
-body:JSON.stringify(data)
-})
+  return res.json();
+};
 
-return res.json()
-
-}
-
-export const registerUser = async (data:{
-name:string
-email:string
-password:string
+export const registerUser = async (data: {
+  name: string;
+  email: string;
+  password: string;
 }) => {
+  const res = await fetch(`${API_URL}/auth/register`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
 
-const res = await fetch(`${API_URL}/auth/register`,{
-method:"POST",
-headers:{
-"Content-Type":"application/json"
-},
-body:JSON.stringify(data)
-})
-
-return res.json()
-
-}
+  return res.json();
+};
